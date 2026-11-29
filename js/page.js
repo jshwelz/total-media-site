@@ -228,6 +228,150 @@
     return { videos, photos };
   }
 
+  function icon(name) {
+    const paths = {
+      camera: '<path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/>',
+      clapper: '<path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/>',
+      message: '<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>',
+      mail: '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
+      youtube: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
+      facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+      arrow: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'
+    };
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = paths[name] || '';
+    return svg;
+  }
+
+  function renderAbout(root, page, site) {
+    document.title = 'Sobre nosotros — Total Media';
+    const hero = document.createElement('section');
+    hero.className = 'about-hero';
+    const copy = document.createElement('div');
+    const eyebrow = document.createElement('p');
+    eyebrow.className = 'mono-tag';
+    eyebrow.textContent = page.eyebrow || 'Detrás de Total Media';
+    const title = document.createElement('h1');
+    title.className = 'about-name';
+    String(page.title || 'Enrique Turcios').split(/\s+/).forEach((part) => {
+      title.append(document.createTextNode(part), document.createElement('br'));
+    });
+    if (title.lastChild) title.lastChild.remove();
+    const quote = document.createElement('div');
+    quote.className = 'about-quote';
+    const intro = page.intro || '';
+    const marker = 'Total Media es el estudio';
+    const splitAt = intro.indexOf(marker);
+    const leadText = splitAt === -1 ? intro : intro.slice(0, splitAt).trim();
+    const noteText = splitAt === -1 ? '' : intro.slice(splitAt).trim();
+    const lead = document.createElement('p');
+    const place = 'San Pedro Sula';
+    if (leadText.includes(place)) {
+      const [before, after] = leadText.split(place);
+      lead.append(document.createTextNode(before));
+      const strong = document.createElement('span');
+      strong.textContent = place;
+      lead.append(strong, document.createTextNode(after));
+    } else {
+      lead.textContent = leadText;
+    }
+    quote.appendChild(lead);
+    if (noteText) {
+      const note = document.createElement('p');
+      note.textContent = noteText;
+      quote.appendChild(note);
+    }
+    copy.append(eyebrow, title, quote);
+
+    const photo = photosOf(page)[0];
+    if (photo) {
+      const figure = document.createElement('figure');
+      figure.className = 'about-portrait';
+      const frame = document.createElement('div');
+      const image = document.createElement('img');
+      image.src = mediaSrc(photo);
+      image.alt = 'Enrique Turcios, fundador de Total Media';
+      frame.appendChild(image);
+      const caption = document.createElement('figcaption');
+      caption.textContent = 'San Pedro Sula · Honduras';
+      figure.append(frame, caption);
+      hero.append(copy, figure);
+    } else {
+      hero.appendChild(copy);
+    }
+
+    const team = document.createElement('section');
+    team.className = 'about-team';
+    const people = Array.isArray(page.collaborators) ? page.collaborators : [];
+    const head = document.createElement('div');
+    head.className = 'about-team-head';
+    const heading = document.createElement('h2');
+    heading.textContent = 'Colaboradores';
+    const count = document.createElement('span');
+    count.textContent = `${String(people.length).padStart(2, '0')} — equipo`;
+    head.append(heading, count);
+    const grid = document.createElement('div');
+    grid.className = 'about-team-grid';
+    people.forEach((person, index) => {
+      const card = document.createElement('article');
+      const top = document.createElement('div');
+      const badge = document.createElement('span');
+      badge.className = 'about-icon';
+      const roleName = `${person.name || ''} ${person.role || ''}`.toLowerCase();
+      badge.appendChild(icon(roleName.includes('edic') ? 'clapper' : 'camera'));
+      const number = document.createElement('span');
+      number.textContent = String(index + 1).padStart(2, '0');
+      top.append(badge, number);
+      const name = document.createElement('h3');
+      name.textContent = person.name || '';
+      const role = document.createElement('p');
+      role.className = 'about-role';
+      role.textContent = person.role || '';
+      const bio = document.createElement('p');
+      bio.textContent = person.bio || '';
+      card.append(top, name, role, bio);
+      grid.appendChild(card);
+    });
+    team.append(head, grid);
+
+    const panel = document.createElement('section');
+    panel.className = 'about-contact';
+    const ask = document.createElement('h2');
+    ask.textContent = '¿Tienes un proyecto en mente?';
+    const hint = document.createElement('p');
+    hint.textContent = 'Escríbenos por el canal que prefieras.';
+    const actions = document.createElement('div');
+    actions.className = 'about-actions';
+    const number = String((site && site.whatsapp) || page.phone || '').replace(/[^\d]/g, '');
+    const channels = [
+      number && { href: `https://wa.me/${number}`, label: 'WhatsApp', icon: 'message', external: true, primary: true },
+      page.email && { href: `mailto:${page.email}`, label: page.email, icon: 'mail' },
+      profileLink(page.youtube) && { href: page.youtube, label: 'YouTube', icon: 'youtube', external: true },
+      profileLink(page.facebook) && { href: page.facebook, label: 'Facebook', icon: 'facebook', external: true }
+    ].filter(Boolean);
+    channels.forEach((channel) => {
+      const link = document.createElement('a');
+      link.href = channel.href;
+      link.className = channel.primary ? 'btn btn-primary' : 'btn btn-outline';
+      if (channel.external) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      link.append(icon(channel.icon), document.createTextNode(channel.label));
+      if (channel.primary) link.append(icon('arrow'));
+      actions.appendChild(link);
+    });
+    panel.append(ask, hint, actions);
+    root.append(hero, team, panel);
+  }
+
   function render(page, pages, site, pieces, content) {
     const root = document.getElementById('pageRoot');
     if (!root || !page) return;
@@ -243,6 +387,10 @@
     }
     document.title = `${page.title} | Total Media`;
     root.replaceChildren();
+    if (page.layout === 'about') {
+      renderAbout(root, page, site);
+      return;
+    }
 
     const eyebrow = document.createElement('span');
     eyebrow.className = 'mono-tag';

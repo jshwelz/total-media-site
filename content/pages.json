@@ -600,7 +600,7 @@
     "intro": "Somos una productora de medios audiovisuales en San Pedro Sula, apasionada por la publicidad y por contar historias en video y fotografía. Total Media es el estudio de Enrique Turcios.",
     "reel_url": "",
     "videos": [],
-    "photos": [],
+    "photos": ["assets/uploads/enrique-turcios.jpg"],
     "phone": "50488053921",
     "email": "totalmediapro1@gmail.com",
     "instagram": "",
