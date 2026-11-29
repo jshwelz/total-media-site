@@ -85,18 +85,66 @@
     }
   }
 
+  function currentLang() {
+    return document.documentElement.lang === 'en' ? 'en' : 'es';
+  }
+
+  function isDirect(item) {
+    const url = item.url || item.videoUrl || '';
+    return Boolean(item.directLinkOnly) || url.includes('EL3fzhQntUg');
+  }
+
+  function cueFor(item, lang) {
+    const url = item.url || item.videoUrl || '';
+    const english = lang === 'en';
+    if (!isDirect(item)) return watchLabel(url);
+    if (/youtube\.com|youtu\.be|youtube-nocookie\.com/.test(url)) return english ? 'Watch on YouTube' : 'Ver en YouTube';
+    if (/facebook\.com|fb\.watch/.test(url)) return english ? 'Watch on Facebook' : 'Ver en Facebook';
+    return english ? 'Watch video' : 'Ver video';
+  }
+
+  function setBilingual(el, es, en) {
+    el.dataset.es = es;
+    el.dataset.en = en || es;
+    el.textContent = currentLang() === 'en' ? (en || es) : es;
+  }
+
+  function thumbFor(item) {
+    if (item.imageUrl) return item.imageUrl;
+    const id = ((item.url || '').match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1];
+    return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
+  }
+
+  function itemsFromContent(content, page) {
+    const items = content && Array.isArray(content.items) ? content.items : [];
+    const matched = items.filter((item) => {
+      if (!item || !item.videoUrl) return false;
+      if (page.layout === 'segment') return item.segment === page.group;
+      return item.category === page.slug;
+    });
+    return matched.map((item) => ({
+      title: item.titleEs || '',
+      titleEs: item.titleEs || '',
+      titleEn: item.titleEn || item.titleEs || '',
+      url: item.videoUrl,
+      imageUrl: item.imageUrl || '',
+      directLinkOnly: Boolean(item.directLinkOnly),
+      type: item.category === 'reels-verticales' || /\/reel\//.test(item.videoUrl) ? 'reel' : 'largo'
+    }));
+  }
+
   function filmCard(item) {
     const link = document.createElement('a');
     link.className = 'film-card';
     link.href = watchUrl(item.url);
     link.target = '_blank';
-    link.rel = 'noopener';
+    link.rel = 'noopener noreferrer';
     const thumb = document.createElement('span');
     thumb.className = 'film-thumb';
-    const id = (item.url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1];
-    if (id) {
+    const src = thumbFor(item);
+    if (src) {
       const image = document.createElement('img');
-      image.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      image.src = src;
       image.alt = '';
       thumb.appendChild(image);
     }
@@ -108,9 +156,13 @@
     const meta = document.createElement('span');
     meta.className = 'film-meta';
     const title = document.createElement('p');
-    title.textContent = item.title || 'Video';
+    setBilingual(title, item.titleEs || item.title || 'Video', item.titleEn || item.title || 'Video');
     const where = document.createElement('span');
-    where.textContent = watchLabel(item.url).replace('Ver en ', '');
+    if (isDirect(item)) {
+      setBilingual(where, cueFor(item, 'es'), cueFor(item, 'en'));
+    } else {
+      where.textContent = watchLabel(item.url).replace('Ver en ', '');
+    }
     meta.append(title, where);
     link.append(thumb, meta);
     return link;
@@ -121,12 +173,12 @@
     link.className = 'piece-card';
     link.href = watchUrl(item.url);
     link.target = '_blank';
-    link.rel = 'noopener';
-    const id = (item.url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1];
-    if (id) {
+    link.rel = 'noopener noreferrer';
+    const src = thumbFor(item);
+    if (src) {
       const image = document.createElement('img');
-      image.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-      image.alt = item.title || '';
+      image.src = src;
+      image.alt = item.titleEs || item.title || '';
       link.appendChild(image);
     }
     const meta = document.createElement('div');
@@ -135,10 +187,14 @@
     label.className = 'mono-tag';
     label.textContent = item.type === 'reel' ? 'Reel' : 'Video';
     const title = document.createElement('h3');
-    title.textContent = item.title || 'Video';
+    setBilingual(title, item.titleEs || item.title || 'Video', item.titleEn || item.title || 'Video');
     const hint = document.createElement('span');
     hint.className = 'watch-hint';
-    hint.textContent = `${watchLabel(item.url)} ↗`;
+    if (isDirect(item)) {
+      setBilingual(hint, `${cueFor(item, 'es')} ↗`, `${cueFor(item, 'en')} ↗`);
+    } else {
+      hint.textContent = `${watchLabel(item.url)} ↗`;
+    }
     meta.append(label, title, hint);
     link.appendChild(meta);
     return link;
@@ -172,9 +228,19 @@
     return { videos, photos };
   }
 
-  function render(page, pages, site, pieces) {
+  function render(page, pages, site, pieces, content) {
     const root = document.getElementById('pageRoot');
     if (!root || !page) return;
+    const contact = content && content.copy && content.copy[currentLang()] && content.copy[currentLang()].contact;
+    if (contact) {
+      page = Object.assign({}, page, {
+        phone: contact.phone || page.phone,
+        email: contact.email || page.email,
+        facebook: contact.facebook || page.facebook,
+        youtube: contact.youtube || page.youtube
+      });
+      if (contact.whatsapp) site = Object.assign({}, site, { whatsapp: contact.whatsapp });
+    }
     document.title = `${page.title} | Total Media`;
     root.replaceChildren();
 
@@ -193,8 +259,10 @@
       link.className = 'btn btn-primary';
       link.href = watchUrl(page.reel_url);
       link.target = '_blank';
-      link.rel = 'noopener';
-      link.textContent = 'Ver reel';
+      link.rel = 'noopener noreferrer';
+      const reelItem = { url: page.reel_url, directLinkOnly: String(page.reel_url).includes('EL3fzhQntUg') || (content && Array.isArray(content.items) && content.items.some((item) => item.directLinkOnly && item.videoUrl === page.reel_url)) };
+      if (isDirect(reelItem)) setBilingual(link, cueFor(reelItem, 'es'), cueFor(reelItem, 'en'));
+      else link.textContent = 'Ver reel';
       root.appendChild(link);
     }
 
@@ -249,7 +317,10 @@
     }
 
     const extra = extrasFromPortfolio(page, pieces);
-    const videos = (Array.isArray(page.videos) ? page.videos.filter((item) => item && item.url) : []).concat(extra.videos);
+    const fromContent = itemsFromContent(content, page);
+    const videos = fromContent.length
+      ? fromContent
+      : (Array.isArray(page.videos) ? page.videos.filter((item) => item && item.url) : []).concat(extra.videos);
     const photos = photosOf(page).concat(extra.photos);
     const showcase = page.layout === 'segment';
     const filmTitle = page.slug === 'corporativo' ? 'Piezas y recaps' : 'Películas y mejores momentos';
@@ -518,13 +589,30 @@
     }
   }
 
+  let lastRender = null;
+
+  function paint() {
+    if (!lastRender) return;
+    render(lastRender.page, lastRender.pages, lastRender.site, lastRender.pieces, lastRender.content);
+  }
+
+  document.addEventListener('totalmedia:lang', paint);
+
   Promise.all([
     fetch(`${BASE}/content/pages.json`, { cache: 'no-store' }).then((response) => response.json()),
     fetch(`${BASE}/content/site.json`, { cache: 'no-store' }).then((response) => response.json()).catch(() => ({})),
-    fetch(`${BASE}/content/portfolio.json`, { cache: 'no-store' }).then((response) => response.json()).catch(() => [])
-  ]).then(([pages, site, portfolio]) => {
+    fetch(`${BASE}/content/portfolio.json`, { cache: 'no-store' }).then((response) => response.json()).catch(() => []),
+    fetch(`${BASE}/site-content.json`, { cache: 'no-store' }).then((response) => (response.ok ? response.json() : null)).catch(() => null)
+  ]).then(([pages, site, portfolio, content]) => {
     const list = Array.isArray(pages) ? pages : [];
-    render(list.find((page) => page.slug === slug), list, site, Array.isArray(portfolio) ? portfolio : []);
+    lastRender = {
+      page: list.find((page) => page.slug === slug),
+      pages: list,
+      site,
+      pieces: Array.isArray(portfolio) ? portfolio : [],
+      content
+    };
+    paint();
   }).catch(() => {
     const root = document.getElementById('pageRoot');
     if (root) root.textContent = 'No se pudo cargar esta página.';

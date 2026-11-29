@@ -15,6 +15,162 @@ media_folder: assets/uploads
 public_folder: /assets/uploads
 
 collections:
+  - name: contenido
+    label: Contenido del sitio
+    files:
+      - name: site_content
+        label: Textos y portafolio
+        file: site-content.json
+        fields:
+          - name: copy
+            label: Textos
+            widget: object
+            fields:
+              - name: es
+                label: Español
+                widget: object
+                fields: &copy_fields
+                  - name: hero
+                    label: Hero
+                    widget: object
+                    fields:
+                      - { name: eyebrow, label: Cejilla, widget: string }
+                      - { name: title, label: Título, widget: string }
+                      - { name: subtitle, label: Subtítulo, widget: text }
+                  - name: segments
+                    label: Segmentos
+                    widget: object
+                    fields:
+                      - name: corporativo
+                        label: Corporativo y comercial
+                        widget: object
+                        fields:
+                          - { name: title, label: Título, widget: string }
+                          - { name: description, label: Descripción, widget: text }
+                      - name: sociales
+                        label: Sociales y celebraciones
+                        widget: object
+                        fields:
+                          - { name: title, label: Título, widget: string }
+                          - { name: description, label: Descripción, widget: text }
+                  - name: about
+                    label: Sobre mí
+                    widget: object
+                    fields:
+                      - { name: heading, label: Título, widget: string }
+                      - { name: body, label: Texto, widget: text }
+                  - name: metrics
+                    label: Cifras
+                    widget: list
+                    summary: "{{value}}"
+                    fields:
+                      - { name: value, label: Cifra, widget: string }
+                      - { name: label, label: Descripción, widget: string }
+                  - name: contact
+                    label: Contacto
+                    widget: object
+                    fields:
+                      - { name: phone, label: Teléfono, widget: string }
+                      - { name: email, label: Correo, widget: string }
+                      - { name: whatsapp, label: WhatsApp, widget: string }
+                      - { name: facebook, label: Facebook, widget: string, required: false }
+                      - { name: youtube, label: YouTube, widget: string, required: false }
+                      - { name: location, label: Ciudad, widget: string, required: false }
+                      - { name: footer, label: Pie de página, widget: string, required: false }
+                  - name: ui
+                    label: Interfaz
+                    widget: object
+                    fields:
+                      - { name: nav_home, label: Inicio, widget: string }
+                      - { name: nav_corp, label: Corporativo, widget: string }
+                      - { name: nav_social, label: Sociales, widget: string }
+                      - { name: nav_about, label: Sobre mí, widget: string }
+                      - { name: nav_brands, label: Marcas, widget: string }
+                      - { name: nav_contact, label: Contacto, widget: string }
+                      - { name: nav_quote, label: Cotizar, widget: string }
+                      - { name: cta_corp, label: Botón corporativo, widget: string }
+                      - { name: cta_social, label: Botón social, widget: string }
+                      - { name: cta_wa, label: WhatsApp, widget: string }
+                      - { name: watch_reel, label: Showreel, widget: string }
+                      - { name: seg_tag, label: Etiqueta de segmentos, widget: string }
+                      - { name: seg_title, label: Título de segmentos, widget: string }
+                      - { name: seg_desc, label: Texto de segmentos, widget: text }
+                      - { name: cat_inst, label: Institucionales, widget: string }
+                      - { name: cat_comm, label: Comerciales, widget: string }
+                      - { name: cat_reels, label: Reels, widget: string }
+                      - { name: cat_drone, label: Dron, widget: string }
+                      - { name: cat_real, label: Inmobiliaria, widget: string }
+                      - { name: cat_prod, label: Producto, widget: string }
+                      - { name: corp_btn, label: Ver corporativo, widget: string }
+                      - { name: cat_wed, label: Bodas, widget: string }
+                      - { name: cat_15, label: 15 años, widget: string }
+                      - { name: cat_bday, label: Cumpleaños, widget: string }
+                      - { name: cat_mat, label: Embarazo, widget: string }
+                      - { name: cat_prop, label: Pedidas, widget: string }
+                      - { name: soc_btn, label: Ver sociales, widget: string }
+                      - { name: brands_tag, label: Etiqueta de marcas, widget: string }
+                      - { name: brands_title, label: Título de marcas, widget: string }
+                      - { name: brands_all, label: Ver marcas, widget: string }
+                      - { name: about_tag, label: Etiqueta sobre mí, widget: string }
+                      - { name: about_btn, label: Botón sobre mí, widget: string }
+                      - { name: cta_tag, label: Etiqueta de cierre, widget: string }
+                      - { name: cta_title, label: Título de cierre, widget: string }
+                      - { name: cta_desc, label: Texto de cierre, widget: text }
+                      - { name: cta_btn_wa, label: Cotizar por WhatsApp, widget: string }
+                      - { name: cta_btn_form, label: Formulario, widget: string }
+              - name: en
+                label: English
+                widget: object
+                fields: *copy_fields
+          - name: items
+            label: Piezas
+            label_singular: Pieza
+            widget: list
+            summary: "{{titleEs}}"
+            fields:
+              - { name: id, label: Id, widget: string }
+              - name: segment
+                label: Segmento
+                widget: select
+                options:
+                  - { label: Corporativo, value: corporativo }
+                  - { label: Sociales, value: sociales }
+              - name: category
+                label: Categoría
+                widget: select
+                options:
+                  - { label: Institucionales, value: institucionales }
+                  - { label: Comerciales, value: comerciales }
+                  - { label: Reels verticales, value: reels-verticales }
+                  - { label: Motion graphics, value: motion-graphics }
+                  - { label: Dron, value: drone }
+                  - { label: Inmobiliaria, value: inmobiliaria }
+                  - { label: Fotografía de producto, value: fotografia-producto }
+                  - { label: Bodas, value: bodas }
+                  - { label: 15 años, value: 15-anios }
+                  - { label: Cumpleaños, value: cumpleanos }
+                  - { label: Embarazo, value: embarazo }
+                  - { label: Baby shower, value: baby-shower }
+                  - { label: Pedidas, value: pedidas-de-matrimonio }
+                  - { label: Newborn, value: newborn }
+              - { name: titleEs, label: Título en español, widget: string }
+              - { name: titleEn, label: Título en inglés, widget: string }
+              - name: imageUrl
+                label: Imagen
+                widget: string
+                required: false
+                hint: Enlace de la imagen. Puede ser una miniatura de YouTube o una foto subida.
+              - name: videoUrl
+                label: Video
+                widget: string
+                required: false
+                hint: Enlace de YouTube o Facebook. No se guarda el archivo de video.
+              - name: directLinkOnly
+                label: Abrir en la página del video
+                widget: boolean
+                default: false
+                hint: Actívalo cuando el video no se puede incrustar, como EL3fzhQntUg. La tarjeta abre YouTube o Facebook en una pestaña nueva.
+
   - name: pages
     label: Sitio
     files:
