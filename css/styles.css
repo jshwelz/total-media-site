@@ -1460,6 +1460,160 @@ section {
   border-color: var(--accent);
 }
 
+.brands-page h1 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  line-height: 1.15;
+}
+
+.brands-page h1 span {
+  color: var(--primary);
+}
+
+.brands-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.brands-bar .mono-tag {
+  margin: 0;
+}
+
+.brands-intro {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.brands-intro p {
+  max-width: 22rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.brands-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+  list-style: none;
+}
+
+.brands-board li {
+  display: flex;
+  min-height: 9rem;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+
+.brands-board li > span:first-child,
+.brand-invite > span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.brand-name img {
+  max-width: 100%;
+  max-height: 3.2rem;
+  object-fit: contain;
+  padding: 0.35rem 0.45rem;
+  border-radius: 6px;
+  background: #f4f1ea;
+}
+
+.brand-line {
+  width: 1.5rem;
+  height: 1px;
+  margin-top: 1rem;
+  background: oklch(80% .12 75 / 40%);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.brands-board li:hover .brand-line {
+  width: 2.5rem;
+  background: var(--primary);
+}
+
+.brand-invite {
+  border-color: oklch(80% .12 75 / 30%);
+  background: var(--bg-elevated);
+}
+
+.brand-invite > span,
+.brand-invite a {
+  color: var(--primary);
+}
+
+.brand-invite p {
+  margin: 0.75rem 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.brand-invite a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+}
+
+.brand-invite a svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.brands-note {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.brands-note::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: var(--border);
+}
+
+@media (min-width: 960px) {
+  .brands-intro {
+    grid-template-columns: 1.6fr 1fr;
+    align-items: end;
+    gap: 3.5rem;
+  }
+
+  .brands-board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* ---------------- 3. BRANDS TRUST STRIP ---------------- */
 .brands-grid {
   display: grid;
