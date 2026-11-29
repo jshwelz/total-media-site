@@ -1460,14 +1460,16 @@ section {
   border-color: var(--accent);
 }
 
-.brands-page h1 {
-  max-width: 14ch;
+.brands-page h1,
+.brands-page h2 {
+  max-width: 16ch;
   margin: 0;
   font-size: clamp(2rem, 4vw, 2.7rem);
   line-height: 1.15;
 }
 
-.brands-page h1 span {
+.brands-page h1 span,
+.brands-page h2 .gold {
   color: var(--primary);
 }
 

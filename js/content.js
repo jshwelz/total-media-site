@@ -149,8 +149,7 @@
       if (!grid) return;
       grid.replaceChildren();
       site.brands.forEach((brand, position) => {
-        const cell = document.createElement('div');
-        cell.className = 'brand-cell';
+        const cell = document.createElement('li');
         const number = document.createElement('span');
         number.textContent = String(position + 1).padStart(2, '0');
         const name = document.createElement('span');
@@ -169,6 +168,26 @@
         cell.append(number, name, line);
         grid.appendChild(cell);
       });
+
+      const invite = document.createElement('li');
+      invite.className = 'brand-invite';
+      const inviteLabel = document.createElement('span');
+      inviteLabel.dataset.es = 'La próxima historia';
+      inviteLabel.dataset.en = 'The next story';
+      inviteLabel.textContent = 'La próxima historia';
+      const inviteText = document.createElement('p');
+      inviteText.dataset.es = 'Puede ser la tuya.';
+      inviteText.dataset.en = 'It could be yours.';
+      inviteText.textContent = 'Puede ser la tuya.';
+      const inviteLink = document.createElement('a');
+      inviteLink.href = `${BASE}/contacto`;
+      const inviteWords = document.createElement('span');
+      inviteWords.dataset.es = 'Hablemos';
+      inviteWords.dataset.en = "Let's talk";
+      inviteWords.textContent = 'Hablemos';
+      inviteLink.append(inviteWords, document.createTextNode(' →'));
+      invite.append(inviteLabel, inviteText, inviteLink);
+      grid.appendChild(invite);
     }
   }
 
