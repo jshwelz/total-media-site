@@ -15,6 +15,20 @@
     return `${BASE}/${clean}`;
   }
 
+  function whatsappDigits(value) {
+    return String(value || '').replace(/[^\d]/g, '');
+  }
+
+  function whatsappHref(value) {
+    const digits = whatsappDigits(value);
+    return digits ? `https://wa.me/${digits}` : '';
+  }
+
+  function whatsappLabel(value) {
+    const local = whatsappDigits(value).replace(/^504/, '');
+    return local.length === 8 ? `${local.slice(0, 4)}-${local.slice(4)}` : local;
+  }
+
   function watchUrl(url) {
     if (!url) return '';
     try {
@@ -257,13 +271,13 @@
   }
 
   function renderAbout(root, page, site) {
-    document.title = 'Sobre nosotros — Total Media';
+    document.title = 'Sobre nosotros — Total Media Pro';
     const hero = document.createElement('section');
     hero.className = 'about-hero';
     const copy = document.createElement('div');
     const eyebrow = document.createElement('p');
     eyebrow.className = 'mono-tag';
-    eyebrow.textContent = page.eyebrow || 'Detrás de Total Media';
+    eyebrow.textContent = page.eyebrow || 'Detrás de Total Media Pro';
     const title = document.createElement('h1');
     title.className = 'about-name';
     String(page.title || 'Enrique Turcios').split(/\s+/).forEach((part) => {
@@ -273,7 +287,7 @@
     const quote = document.createElement('div');
     quote.className = 'about-quote';
     const intro = page.intro || '';
-    const marker = 'Total Media es el estudio';
+    const marker = 'Total Media Pro es el estudio';
     const splitAt = intro.indexOf(marker);
     const leadText = splitAt === -1 ? intro : intro.slice(0, splitAt).trim();
     const noteText = splitAt === -1 ? '' : intro.slice(splitAt).trim();
@@ -303,7 +317,7 @@
       const frame = document.createElement('div');
       const image = document.createElement('img');
       image.src = mediaSrc(photo);
-      image.alt = 'Enrique Turcios, fundador de Total Media';
+      image.alt = 'Enrique Turcios, fundador de Total Media Pro';
       frame.appendChild(image);
       const caption = document.createElement('figcaption');
       caption.textContent = 'San Pedro Sula · Honduras';
@@ -357,7 +371,7 @@
     actions.className = 'about-actions';
     const number = String((site && site.whatsapp) || page.phone || '').replace(/[^\d]/g, '');
     const channels = [
-      number && { href: `https://wa.me/${number}`, label: 'WhatsApp', icon: 'message', external: true, primary: true },
+      number && { href: whatsappHref(number), label: `WhatsApp ${whatsappLabel(number)}`, icon: 'message', external: true, primary: true },
       page.email && { href: `mailto:${page.email}`, label: page.email, icon: 'mail' },
       profileLink(page.youtube) && { href: page.youtube, label: 'YouTube', icon: 'youtube', external: true },
       profileLink(page.facebook) && { href: page.facebook, label: 'Facebook', icon: 'facebook', external: true }
@@ -379,7 +393,7 @@
   }
 
   function renderContact(root, page, site, pages) {
-    document.title = 'Contacto — Total Media | Tu próximo proyecto';
+    document.title = 'Contacto — Total Media Pro | Tu próximo proyecto';
     const about = (pages || []).find((item) => item.slug === 'sobre-mi');
     const photo = photosOf(page)[0] || (about && photosOf(about)[0]);
     const wa = String((site && site.whatsapp) || page.phone || '').replace(/[^\d]/g, '');
@@ -389,7 +403,7 @@
     crumb.className = 'contact-crumb';
     const here = document.createElement('span');
     here.textContent = 'Contacto';
-    crumb.append(document.createTextNode('Total Media'), icon('chevron'), here);
+    crumb.append(document.createTextNode('Total Media Pro'), icon('chevron'), here);
 
     const grid = document.createElement('section');
     grid.className = 'contact-grid';
@@ -431,7 +445,7 @@
       chat.target = '_blank';
       chat.rel = 'noopener noreferrer';
       const chatText = document.createElement('span');
-      chatText.append(icon('message'), document.createTextNode('WhatsApp'));
+      chatText.append(icon('message'), document.createTextNode(whatsappLabel(wa) || 'WhatsApp'));
       chat.append(chatText, icon('arrow'));
       direct.appendChild(chat);
     }
@@ -441,14 +455,14 @@
     if (photo) {
       const image = document.createElement('img');
       image.src = mediaSrc(photo);
-      image.alt = 'Enrique Turcios, fundador de Total Media';
+      image.alt = 'Enrique Turcios, fundador de Total Media Pro';
       person.appendChild(image);
     }
     const who = document.createElement('div');
     const whoName = document.createElement('p');
     whoName.textContent = 'Enrique Turcios';
     const whoRole = document.createElement('p');
-    whoRole.textContent = 'La persona detrás de Total Media';
+    whoRole.textContent = 'La persona detrás de Total Media Pro';
     const whoLink = document.createElement('a');
     whoLink.href = `${BASE}/sobre-mi`;
     whoLink.append(document.createTextNode('Conóceme '), icon('arrow'));
@@ -576,7 +590,7 @@
         `Mensaje: ${data.get('mensaje')}`
       ].filter(Boolean).join('\n');
       if (form.dataset.channel === 'correo' && email) {
-        window.location.href = `mailto:${email}?subject=${encodeURIComponent('Proyecto Total Media')}&body=${encodeURIComponent(text)}`;
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent('Proyecto Total Media Pro')}&body=${encodeURIComponent(text)}`;
         return;
       }
       if (wa) window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
@@ -600,7 +614,7 @@
   }
 
   function renderBrands(root, page, site) {
-    document.title = 'Marcas — Total Media | Confianza comercial';
+    document.title = 'Marcas — Total Media Pro | Confianza comercial';
     const brands = site && Array.isArray(site.brands) ? site.brands.filter((brand) => brand && (brand.name || brand.logo)) : [];
 
     const section = document.createElement('section');
@@ -622,7 +636,7 @@
     title.id = 'brands-title';
     title.append(document.createTextNode('Marcas que confían'), document.createElement('br'), document.createTextNode('en '));
     const gold = document.createElement('span');
-    gold.textContent = 'Total Media.';
+    gold.textContent = 'Total Media Pro.';
     title.appendChild(gold);
     const lead = document.createElement('p');
     lead.append(document.createTextNode('Empresas con una historia que contar.'), document.createElement('br'), document.createTextNode('Una mirada compartida para darle vida.'));
@@ -684,7 +698,7 @@
       });
       if (contact.whatsapp) site = Object.assign({}, site, { whatsapp: contact.whatsapp });
     }
-    document.title = `${page.title} | Total Media`;
+    document.title = `${page.title} | Total Media Pro`;
     root.replaceChildren();
     if (page.layout === 'about') {
       renderAbout(root, page, site);
@@ -936,7 +950,7 @@
         whatsapp.href = `https://wa.me/${String(number).replace(/[^\d]/g, '')}`;
         whatsapp.target = '_blank';
         whatsapp.rel = 'noopener';
-        whatsapp.textContent = 'WhatsApp';
+        whatsapp.textContent = `WhatsApp ${whatsappLabel(number)}`;
         actions.appendChild(whatsapp);
       }
       copy.append(heading, text, actions);
@@ -973,7 +987,7 @@
         whatsapp.href = `https://wa.me/${String(number).replace(/[^\d]/g, '')}`;
         whatsapp.target = '_blank';
         whatsapp.rel = 'noopener';
-        whatsapp.textContent = 'WhatsApp';
+        whatsapp.textContent = `WhatsApp ${whatsappLabel(number)}`;
         actions.appendChild(whatsapp);
       }
       cta.append(heading, text, actions);
@@ -991,7 +1005,7 @@
         whatsapp.href = `https://wa.me/${String(number).replace(/[^\d]/g, '')}`;
         whatsapp.target = '_blank';
         whatsapp.rel = 'noopener';
-        whatsapp.textContent = 'WhatsApp';
+        whatsapp.textContent = `WhatsApp ${whatsappLabel(number)}`;
         links.appendChild(whatsapp);
       }
       [['Correo', page.email, page.email && `mailto:${page.email}`], ['Instagram', 'Instagram', page.instagram], ['TikTok', 'TikTok', page.tiktok], ['YouTube', 'YouTube', page.youtube], ['Facebook', 'Facebook', page.facebook]].forEach(([label, text, href]) => {

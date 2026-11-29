@@ -148,17 +148,25 @@
       const grid = document.querySelector('[data-brands]');
       if (!grid) return;
       grid.replaceChildren();
-      site.brands.forEach((brand) => {
+      site.brands.forEach((brand, position) => {
         const cell = document.createElement('div');
         cell.className = 'brand-cell';
+        const number = document.createElement('span');
+        number.textContent = String(position + 1).padStart(2, '0');
+        const name = document.createElement('span');
+        name.className = 'brand-name';
         if (brand.logo) {
           const image = document.createElement('img');
           image.src = mediaSrc(brand.logo);
           image.alt = brand.name || '';
-          cell.appendChild(image);
+          name.appendChild(image);
         } else {
-          cell.textContent = brand.name || '';
+          name.textContent = brand.name || '';
         }
+        const line = document.createElement('span');
+        line.className = 'brand-line';
+        line.setAttribute('aria-hidden', 'true');
+        cell.append(number, name, line);
         grid.appendChild(cell);
       });
     }
