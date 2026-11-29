@@ -1815,11 +1815,14 @@ footer {
   }
 
   .brand-wordmark {
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    gap: 0.28rem;
   }
 
   .brand-pro {
-    display: none;
+    padding: 0.15rem 0.28rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
   }
 }
