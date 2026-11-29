@@ -1932,17 +1932,16 @@ footer {
   }
 
   .nav-inner {
-    gap: 0.3rem;
+    gap: 0.45rem;
   }
 
   .nav-actions {
-    gap: 0.28rem;
+    gap: 0.35rem;
   }
 
   .nav-actions .btn {
-    padding: 0.48rem 0.5rem;
-    font-size: 0.68rem;
-    white-space: nowrap;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.78rem;
   }
 
   .lang-btn {
@@ -1963,9 +1962,9 @@ footer {
   }
 
   .brand-wordmark {
-    font-size: 0.64rem;
-    letter-spacing: 0.02em;
-    gap: 0.22rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    gap: 0.28rem;
   }
 
   .brand-pro {
