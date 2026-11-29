@@ -1,5 +1,66 @@
 (function () {
   const BASE = window.SITE_BASE || '.';
+  window.TotalMedia = window.TotalMedia || {};
+
+  const copyPaths = {
+    hero_tag: ['hero', 'eyebrow'],
+    hero_title: ['hero', 'title'],
+    hero_sub: ['hero', 'subtitle'],
+    corp_card_title: ['segments', 'corporativo', 'title'],
+    corp_card_desc: ['segments', 'corporativo', 'description'],
+    soc_card_title: ['segments', 'sociales', 'title'],
+    soc_card_desc: ['segments', 'sociales', 'description'],
+    about_title: ['about', 'heading'],
+    about_text: ['about', 'body'],
+    stat_1: ['metrics', 0, 'label'],
+    stat_2: ['metrics', 1, 'label'],
+    stat_3: ['metrics', 2, 'label'],
+    stat_4: ['metrics', 3, 'label']
+  };
+
+  function copyValue(pack, key) {
+    const path = copyPaths[key];
+    if (path) {
+      const value = path.reduce((node, part) => (node == null ? undefined : node[part]), pack);
+      if (value) return value;
+    }
+    return pack.ui && pack.ui[key];
+  }
+
+  function applyLanguage(lang) {
+    const content = window.TotalMedia.siteContent;
+    const pack = content && content.copy && (content.copy[lang] || content.copy.es);
+    if (!pack) return;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach((button) => {
+      button.classList.toggle('active', button.dataset.lang === lang);
+    });
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const value = copyValue(pack, el.dataset.i18n);
+      if (value) el.textContent = value;
+    });
+    if (Array.isArray(pack.metrics)) {
+      document.querySelectorAll('[data-stat]').forEach((node, index) => {
+        const metric = pack.metrics[index];
+        if (metric && metric.value) node.textContent = metric.value;
+      });
+    }
+    document.querySelectorAll('[data-es]').forEach((el) => {
+      const value = lang === 'en' ? el.dataset.en : el.dataset.es;
+      if (value) el.textContent = value;
+    });
+    const contact = pack.contact || {};
+    if (contact.whatsapp) {
+      const number = String(contact.whatsapp).replace(/[^\d]/g, '');
+      document.querySelectorAll('a[href*="wa.me/"]').forEach((link) => {
+        const next = new URL(link.href);
+        link.href = `https://wa.me/${number}${next.search}`;
+      });
+    }
+    document.dispatchEvent(new CustomEvent('totalmedia:lang', { detail: lang }));
+  }
+
+  window.TotalMedia.applyLanguage = applyLanguage;
 
   function mediaSrc(path) {
     if (!path) return '';
@@ -204,7 +265,22 @@
     return response.json();
   }
 
-  loadJson('content/site.json').then(applyHome).catch(() => {});
+  Promise.all([
+    loadJson('content/site.json').catch(() => ({})),
+    loadJson('site-content.json').catch(() => null)
+  ]).then(([site, content]) => {
+    if (site && Object.keys(site).length) applyHome(site);
+    if (!content) return;
+    window.TotalMedia.siteContent = content;
+    const showreel = (content.items || []).find((item) => String(item.videoUrl || '').includes('EL3fzhQntUg'));
+    if (showreel && showreel.videoUrl) {
+      window.TotalMedia.showreelUrl = watchUrl(showreel.videoUrl);
+      window.TotalMedia.showreelDirect = Boolean(showreel.directLinkOnly);
+    }
+    const selected = document.documentElement.lang === 'en' ? 'en' : 'es';
+    applyLanguage(selected);
+  }).catch(() => {});
+
   if (document.body.dataset.portfolio) {
     loadJson('content/portfolio.json').then((items) => renderPortfolio(Array.isArray(items) ? items : [])).catch(() => {});
   }

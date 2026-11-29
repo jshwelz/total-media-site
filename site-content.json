@@ -1,0 +1,306 @@
+{
+  "copy": {
+    "es": {
+      "hero": {
+        "eyebrow": "PRODUCTORA AUDIOVISUAL & FOTOGRAFÍA",
+        "title": "Producción audiovisual y fotografía para marcas, empresas y momentos inolvidables.",
+        "subtitle": "Portafolios especializados en contenido corporativo y eventos sociales, organizados por segmento para que cada cliente encuentre exactamente lo que busca."
+      },
+      "segments": {
+        "corporativo": {
+          "title": "Corporativo & Comercial",
+          "description": "Contenido audiovisual estratégico para empresas, marcas, restaurantes, desarrollos inmobiliarios y campañas digitales."
+        },
+        "sociales": {
+          "title": "Sociales & Celebraciones",
+          "description": "Cobertura cinematográfica en video y fotografía para bodas, 15 años y celebraciones familiares contadas con emoción y detalle."
+        }
+      },
+      "about": {
+        "heading": "Narrativa visual, técnica cinematográfica y dirección enfocada en resultados.",
+        "body": "Somos una productora de medios audiovisuales en San Pedro Sula, enfocada en publicidad y en contar historias en video y fotografía. Total Media es el estudio de Enrique Turcios."
+      },
+      "metrics": [
+        { "value": "100+", "label": "Proyectos audiovisuales y fotográficos entregados" },
+        { "value": "10+", "label": "Años de experiencia en producción y edición" },
+        { "value": "4K / RAW", "label": "Flujo de trabajo cinematográfico y dron" },
+        { "value": "2 Áreas", "label": "Portafolios dedicados: Corporativo y Social" }
+      ],
+      "contact": {
+        "phone": "50488053921",
+        "email": "totalmediapro1@gmail.com",
+        "whatsapp": "50488053921",
+        "facebook": "https://www.facebook.com/totalmediapro",
+        "youtube": "https://www.youtube.com/@TotalMediaPro",
+        "location": "San Pedro Sula, Honduras",
+        "footer": "Total Media · Enrique Turcios · San Pedro Sula"
+      },
+      "ui": {
+        "nav_home": "Inicio",
+        "nav_corp": "Corporativo",
+        "nav_social": "Sociales",
+        "nav_about": "Sobre mí",
+        "nav_brands": "Marcas",
+        "nav_contact": "Contacto",
+        "nav_quote": "Cotizar",
+        "cta_corp": "Explorar Corporativo →",
+        "cta_social": "Explorar Sociales →",
+        "cta_wa": "WhatsApp Directo",
+        "watch_reel": "Ver showreel en YouTube",
+        "seg_tag": "DOS UNIVERSOS ESPECIALIZADOS",
+        "seg_title": "Elige el portafolio diseñado para tu proyecto.",
+        "seg_desc": "Separamos nuestro trabajo comercial de nuestra cobertura de eventos personales para ofrecerte una experiencia clara, directa y relevante.",
+        "cat_inst": "Institucionales",
+        "cat_comm": "Comerciales",
+        "cat_reels": "Reels Verticales",
+        "cat_drone": "Dron",
+        "cat_real": "Inmobiliaria",
+        "cat_prod": "Fotografía de Producto",
+        "corp_btn": "Ver portafolio corporativo",
+        "cat_wed": "Bodas",
+        "cat_15": "15 Años",
+        "cat_bday": "Cumpleaños",
+        "cat_mat": "Embarazo",
+        "cat_prop": "Pedidas",
+        "soc_btn": "Ver portafolio social",
+        "brands_tag": "CONFIANZA COMERCIAL",
+        "brands_title": "Marcas y empresas que han confiado en nuestro trabajo.",
+        "brands_all": "Ver todas las marcas →",
+        "about_tag": "DETRÁS DE TOTAL MEDIA",
+        "about_btn": "Conoce mi historia y equipo →",
+        "cta_tag": "INICIEMOS TU PROYECTO",
+        "cta_title": "¿Buscas video o fotografía para tu marca o tu evento?",
+        "cta_desc": "Cuéntanos qué necesitas y te compartimos propuestas y ejemplos específicos de nuestro portafolio.",
+        "cta_btn_wa": "Cotizar por WhatsApp",
+        "cta_btn_form": "Formulario de contacto"
+      }
+    },
+    "en": {
+      "hero": {
+        "eyebrow": "VIDEO PRODUCTION & PHOTOGRAPHY STUDIO",
+        "title": "Video production and photography for brands, businesses, and unforgettable milestones.",
+        "subtitle": "Specialized portfolios for corporate content and social events—segmented by client type so you only see work tailored to your project."
+      },
+      "segments": {
+        "corporativo": {
+          "title": "Corporate & Commercial",
+          "description": "Strategic video and photography for brands, companies, restaurants, real estate developments, and digital campaigns."
+        },
+        "sociales": {
+          "title": "Social & Celebrations",
+          "description": "Cinematic video and photography coverage for weddings, quinceañeras, and family milestones told with emotion and craft."
+        }
+      },
+      "about": {
+        "heading": "Visual storytelling, cinema craft, and results-driven direction.",
+        "body": "We are a video and photography studio in San Pedro Sula, focused on advertising and telling stories. Total Media is Enrique Turcios’s studio."
+      },
+      "metrics": [
+        { "value": "100+", "label": "Video & photography projects delivered" },
+        { "value": "10+", "label": "Years of production & post-production experience" },
+        { "value": "4K / RAW", "label": "Cinema-grade workflow & aerial drone coverage" },
+        { "value": "2 Areas", "label": "Dedicated portfolios: Corporate & Social" }
+      ],
+      "contact": {
+        "phone": "50488053921",
+        "email": "totalmediapro1@gmail.com",
+        "whatsapp": "50488053921",
+        "facebook": "https://www.facebook.com/totalmediapro",
+        "youtube": "https://www.youtube.com/@TotalMediaPro",
+        "location": "San Pedro Sula, Honduras",
+        "footer": "Total Media · Enrique Turcios · San Pedro Sula"
+      },
+      "ui": {
+        "nav_home": "Home",
+        "nav_corp": "Corporate",
+        "nav_social": "Social Events",
+        "nav_about": "About",
+        "nav_brands": "Brands",
+        "nav_contact": "Contact",
+        "nav_quote": "Get a Quote",
+        "cta_corp": "Explore Corporate →",
+        "cta_social": "Explore Social Events →",
+        "cta_wa": "Direct WhatsApp",
+        "watch_reel": "Watch showreel on YouTube",
+        "seg_tag": "TWO SPECIALIZED WORLDS",
+        "seg_title": "Choose the portfolio built for your needs.",
+        "seg_desc": "We keep our commercial brand productions completely separate from personal event coverage for a focused, distraction-free experience.",
+        "cat_inst": "Brand Films",
+        "cat_comm": "Commercials",
+        "cat_reels": "Vertical Reels",
+        "cat_drone": "Drone Aerials",
+        "cat_real": "Real Estate",
+        "cat_prod": "Product Photography",
+        "corp_btn": "View corporate portfolio",
+        "cat_wed": "Weddings",
+        "cat_15": "Quinceañeras",
+        "cat_bday": "Birthdays",
+        "cat_mat": "Maternity",
+        "cat_prop": "Proposals",
+        "soc_btn": "View social portfolio",
+        "brands_tag": "TRUSTED BY BRANDS",
+        "brands_title": "Companies and brands that have trusted our visual work.",
+        "brands_all": "View all brands →",
+        "about_tag": "BEHIND TOTAL MEDIA",
+        "about_btn": "Meet the founder & crew →",
+        "cta_tag": "START YOUR PROJECT",
+        "cta_title": "Looking for video or photography for your brand or event?",
+        "cta_desc": "Tell us about your project and we will send tailored portfolio examples and a custom quote.",
+        "cta_btn_wa": "Quote via WhatsApp",
+        "cta_btn_form": "Contact form"
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "sazon-inauguracion",
+      "segment": "corporativo",
+      "category": "comerciales",
+      "titleEs": "Inauguración SAZÓN LO NUESTRO #2",
+      "titleEn": "SAZÓN LO NUESTRO #2 opening",
+      "imageUrl": "https://i.ytimg.com/vi/EL3fzhQntUg/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=EL3fzhQntUg",
+      "directLinkOnly": true
+    },
+    {
+      "id": "sazon-resumen",
+      "segment": "corporativo",
+      "category": "comerciales",
+      "titleEs": "Sazón lo Nuestro — resumen",
+      "titleEn": "Sazón lo Nuestro — recap",
+      "imageUrl": "https://i.ytimg.com/vi/Tqpdl96JGj8/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=Tqpdl96JGj8",
+      "directLinkOnly": false
+    },
+    {
+      "id": "congreso-nido",
+      "segment": "corporativo",
+      "category": "institucionales",
+      "titleEs": "Congreso Listas Para El Despegue 2026",
+      "titleEn": "Listas Para El Despegue 2026 congress",
+      "imageUrl": "https://i.ytimg.com/vi/W1I_pPYDj-E/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=W1I_pPYDj-E",
+      "directLinkOnly": false
+    },
+    {
+      "id": "truck-depot-plan",
+      "segment": "corporativo",
+      "category": "motion-graphics",
+      "titleEs": "Truck Depot Business Plan 2026",
+      "titleEn": "Truck Depot Business Plan 2026",
+      "imageUrl": "https://i.ytimg.com/vi/TgP4xbBDF90/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=TgP4xbBDF90",
+      "directLinkOnly": false
+    },
+    {
+      "id": "truck-depot-premiacion",
+      "segment": "corporativo",
+      "category": "reels-verticales",
+      "titleEs": "Premiación Truck Depot",
+      "titleEn": "Truck Depot awards",
+      "imageUrl": "https://i.ytimg.com/vi/xDyV_7vzZcY/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=xDyV_7vzZcY",
+      "directLinkOnly": false
+    },
+    {
+      "id": "box-aniversario",
+      "segment": "corporativo",
+      "category": "institucionales",
+      "titleEs": "Box 10 aniversario — video institucional",
+      "titleEn": "Box 10th anniversary — brand film",
+      "imageUrl": "https://i.ytimg.com/vi/vypf5h7E4Ys/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=vypf5h7E4Ys",
+      "directLinkOnly": false
+    },
+    {
+      "id": "town-center",
+      "segment": "corporativo",
+      "category": "inmobiliaria",
+      "titleEs": "Town Center — centro comercial",
+      "titleEn": "Town Center — mall",
+      "imageUrl": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+      "videoUrl": "https://www.facebook.com/reel/1912834819619181/",
+      "directLinkOnly": true
+    },
+    {
+      "id": "boda-yahir-andrea",
+      "segment": "sociales",
+      "category": "bodas",
+      "titleEs": "Boda Yahir y Andrea",
+      "titleEn": "Wedding Yahir y Andrea",
+      "imageUrl": "https://i.ytimg.com/vi/h5stgexgWRA/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=h5stgexgWRA",
+      "directLinkOnly": false
+    },
+    {
+      "id": "boda-johnny-karla",
+      "segment": "sociales",
+      "category": "bodas",
+      "titleEs": "Boda Johnny y Karla — mejores momentos",
+      "titleEn": "Wedding Johnny y Karla — highlights",
+      "imageUrl": "https://i.ytimg.com/vi/wcf5nmQqAKQ/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=wcf5nmQqAKQ",
+      "directLinkOnly": false
+    },
+    {
+      "id": "boda-erlin-joseline",
+      "segment": "sociales",
+      "category": "bodas",
+      "titleEs": "Boda Erlin y Joseline — mejores momentos",
+      "titleEn": "Wedding Erlin y Joseline — highlights",
+      "imageUrl": "https://i.ytimg.com/vi/4AmEh9iSjE8/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=4AmEh9iSjE8",
+      "directLinkOnly": false
+    },
+    {
+      "id": "boda-byron-lesly",
+      "segment": "sociales",
+      "category": "bodas",
+      "titleEs": "Boda Byron y Lesly — resumen",
+      "titleEn": "Wedding Byron y Lesly — recap",
+      "imageUrl": "https://i.ytimg.com/vi/8L8rO1AD684/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=8L8rO1AD684",
+      "directLinkOnly": false
+    },
+    {
+      "id": "boda-cinthia-jose",
+      "segment": "sociales",
+      "category": "bodas",
+      "titleEs": "Boda Cinthia y Jose — evento completo",
+      "titleEn": "Wedding Cinthia y Jose — full event",
+      "imageUrl": "https://i.ytimg.com/vi/1T57uy5DxMY/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=1T57uy5DxMY",
+      "directLinkOnly": false
+    },
+    {
+      "id": "boda-johnny-baile",
+      "segment": "sociales",
+      "category": "bodas",
+      "titleEs": "Boda Johnny y Karla — baile",
+      "titleEn": "Wedding Johnny y Karla — dance",
+      "imageUrl": "https://i.ytimg.com/vi/CR6TG0PLU3g/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=CR6TG0PLU3g",
+      "directLinkOnly": false
+    },
+    {
+      "id": "desfile-15-septiembre",
+      "segment": "sociales",
+      "category": "15-anios",
+      "titleEs": "Desfile 15 de septiembre",
+      "titleEn": "September 15 parade",
+      "imageUrl": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
+      "videoUrl": "https://www.facebook.com/reel/1558745182238964/",
+      "directLinkOnly": true
+    },
+    {
+      "id": "boda-ever-iris",
+      "segment": "sociales",
+      "category": "bodas",
+      "titleEs": "Boda civil y religiosa — Ever e Iris",
+      "titleEn": "Civil and religious wedding — Ever e Iris",
+      "imageUrl": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+      "videoUrl": "https://www.facebook.com/reel/847681157791487/",
+      "directLinkOnly": true
+    }
+  ]
+}

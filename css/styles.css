@@ -8,6 +8,7 @@
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
   --accent: #e4d5b7;       /* Warm cinema champagne/gold accent */
+  --primary: oklch(80% .12 75);
   --accent-ink: #09090b;
   --whatsapp: #25d366;
   --font-display: 'Syne', sans-serif;
@@ -665,12 +666,12 @@ a.film-card:hover .film-thumb img {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--primary);
   color: var(--accent-ink);
 }
 
 .btn-primary:hover {
-  background: #efe3ca;
+  background: oklch(86% .1 75);
 }
 
 .btn-outline {
