@@ -599,6 +599,78 @@
     root.append(crumb, grid, strip);
   }
 
+  function renderBrands(root, page, site) {
+    document.title = 'Marcas — Total Media | Confianza comercial';
+    const brands = site && Array.isArray(site.brands) ? site.brands.filter((brand) => brand && (brand.name || brand.logo)) : [];
+
+    const section = document.createElement('section');
+    section.className = 'brands-page';
+    section.setAttribute('aria-labelledby', 'brands-title');
+
+    const bar = document.createElement('div');
+    bar.className = 'brands-bar';
+    const eyebrow = document.createElement('p');
+    eyebrow.className = 'mono-tag';
+    eyebrow.textContent = page.eyebrow || 'Confianza comercial';
+    const index = document.createElement('span');
+    index.textContent = '01 / MARCAS';
+    bar.append(eyebrow, index);
+
+    const intro = document.createElement('div');
+    intro.className = 'brands-intro';
+    const title = document.createElement('h1');
+    title.id = 'brands-title';
+    title.append(document.createTextNode('Marcas que confían'), document.createElement('br'), document.createTextNode('en '));
+    const gold = document.createElement('span');
+    gold.textContent = 'Total Media.';
+    title.appendChild(gold);
+    const lead = document.createElement('p');
+    lead.append(document.createTextNode('Empresas con una historia que contar.'), document.createElement('br'), document.createTextNode('Una mirada compartida para darle vida.'));
+    intro.append(title, lead);
+
+    const list = document.createElement('ul');
+    list.className = 'brands-board';
+    list.setAttribute('aria-label', 'Marcas y empresas');
+    brands.forEach((brand, position) => {
+      const item = document.createElement('li');
+      const number = document.createElement('span');
+      number.textContent = String(position + 1).padStart(2, '0');
+      const name = document.createElement('span');
+      name.className = 'brand-name';
+      if (brand.logo) {
+        const image = document.createElement('img');
+        image.src = mediaSrc(brand.logo);
+        image.alt = brand.name || '';
+        name.appendChild(image);
+      } else {
+        name.textContent = brand.name || '';
+      }
+      const line = document.createElement('span');
+      line.className = 'brand-line';
+      line.setAttribute('aria-hidden', 'true');
+      item.append(number, name, line);
+      list.appendChild(item);
+    });
+
+    const invite = document.createElement('li');
+    invite.className = 'brand-invite';
+    const inviteLabel = document.createElement('span');
+    inviteLabel.textContent = 'La próxima historia';
+    const inviteText = document.createElement('p');
+    inviteText.textContent = 'Puede ser la tuya.';
+    const inviteLink = document.createElement('a');
+    inviteLink.href = `${BASE}/contacto`;
+    inviteLink.append(document.createTextNode('Hablemos '), icon('arrow'));
+    invite.append(inviteLabel, inviteText, inviteLink);
+    list.appendChild(invite);
+
+    const note = document.createElement('p');
+    note.className = 'brands-note';
+    note.textContent = 'Distintas marcas. El mismo compromiso.';
+    section.append(bar, intro, list, note);
+    root.appendChild(section);
+  }
+
   function render(page, pages, site, pieces, content) {
     const root = document.getElementById('pageRoot');
     if (!root || !page) return;
@@ -620,6 +692,10 @@
     }
     if (page.layout === 'contact') {
       renderContact(root, page, site, pages);
+      return;
+    }
+    if (page.layout === 'brands') {
+      renderBrands(root, page, site);
       return;
     }
 
