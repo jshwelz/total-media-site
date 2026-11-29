@@ -42,10 +42,10 @@
         "nav_about": "Sobre mí",
         "nav_brands": "Marcas",
         "nav_contact": "Contacto",
-        "nav_quote": "8805-3921",
+        "nav_quote": "Cotizar",
         "cta_corp": "Explorar Corporativo →",
         "cta_social": "Explorar Sociales →",
-        "cta_wa": "WhatsApp 8805-3921",
+        "cta_wa": "WhatsApp Directo",
         "watch_reel": "Ver showreel en YouTube",
         "seg_tag": "DOS UNIVERSOS ESPECIALIZADOS",
         "seg_title": "Elige el portafolio diseñado para tu proyecto.",
@@ -71,7 +71,7 @@
         "cta_tag": "INICIEMOS TU PROYECTO",
         "cta_title": "¿Buscas video o fotografía para tu marca o tu evento?",
         "cta_desc": "Cuéntanos qué necesitas y te compartimos propuestas y ejemplos específicos de nuestro portafolio.",
-        "cta_btn_wa": "Escríbenos al 8805-3921",
+        "cta_btn_wa": "Cotizar por WhatsApp",
         "cta_btn_form": "Formulario de contacto"
       }
     },
@@ -117,10 +117,10 @@
         "nav_about": "About",
         "nav_brands": "Brands",
         "nav_contact": "Contact",
-        "nav_quote": "8805-3921",
+        "nav_quote": "Get a Quote",
         "cta_corp": "Explore Corporate →",
         "cta_social": "Explore Social Events →",
-        "cta_wa": "WhatsApp 8805-3921",
+        "cta_wa": "Direct WhatsApp",
         "watch_reel": "Watch showreel on YouTube",
         "seg_tag": "TWO SPECIALIZED WORLDS",
         "seg_title": "Choose the portfolio built for your needs.",
@@ -146,7 +146,7 @@
         "cta_tag": "START YOUR PROJECT",
         "cta_title": "Looking for video or photography for your brand or event?",
         "cta_desc": "Tell us about your project and we will send tailored portfolio examples and a custom quote.",
-        "cta_btn_wa": "Message 8805-3921",
+        "cta_btn_wa": "Quote via WhatsApp",
         "cta_btn_form": "Contact form"
       }
     }

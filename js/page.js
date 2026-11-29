@@ -24,11 +24,6 @@
     return digits ? `https://wa.me/${digits}` : '';
   }
 
-  function whatsappLabel(value) {
-    const local = whatsappDigits(value).replace(/^504/, '');
-    return local.length === 8 ? `${local.slice(0, 4)}-${local.slice(4)}` : local;
-  }
-
   function watchUrl(url) {
     if (!url) return '';
     try {
@@ -371,7 +366,7 @@
     actions.className = 'about-actions';
     const number = String((site && site.whatsapp) || page.phone || '').replace(/[^\d]/g, '');
     const channels = [
-      number && { href: whatsappHref(number), label: `WhatsApp ${whatsappLabel(number)}`, icon: 'message', external: true, primary: true },
+      number && { href: whatsappHref(number), label: 'WhatsApp', icon: 'message', external: true, primary: true },
       page.email && { href: `mailto:${page.email}`, label: page.email, icon: 'mail' },
       profileLink(page.youtube) && { href: page.youtube, label: 'YouTube', icon: 'youtube', external: true },
       profileLink(page.facebook) && { href: page.facebook, label: 'Facebook', icon: 'facebook', external: true }
@@ -445,7 +440,7 @@
       chat.target = '_blank';
       chat.rel = 'noopener noreferrer';
       const chatText = document.createElement('span');
-      chatText.append(icon('message'), document.createTextNode(whatsappLabel(wa) || 'WhatsApp'));
+      chatText.append(icon('message'), document.createTextNode('WhatsApp'));
       chat.append(chatText, icon('arrow'));
       direct.appendChild(chat);
     }
@@ -950,7 +945,7 @@
         whatsapp.href = `https://wa.me/${String(number).replace(/[^\d]/g, '')}`;
         whatsapp.target = '_blank';
         whatsapp.rel = 'noopener';
-        whatsapp.textContent = `WhatsApp ${whatsappLabel(number)}`;
+        whatsapp.textContent = 'WhatsApp';
         actions.appendChild(whatsapp);
       }
       copy.append(heading, text, actions);
@@ -987,7 +982,7 @@
         whatsapp.href = `https://wa.me/${String(number).replace(/[^\d]/g, '')}`;
         whatsapp.target = '_blank';
         whatsapp.rel = 'noopener';
-        whatsapp.textContent = `WhatsApp ${whatsappLabel(number)}`;
+        whatsapp.textContent = 'WhatsApp';
         actions.appendChild(whatsapp);
       }
       cta.append(heading, text, actions);
@@ -1005,7 +1000,7 @@
         whatsapp.href = `https://wa.me/${String(number).replace(/[^\d]/g, '')}`;
         whatsapp.target = '_blank';
         whatsapp.rel = 'noopener';
-        whatsapp.textContent = `WhatsApp ${whatsappLabel(number)}`;
+        whatsapp.textContent = 'WhatsApp';
         links.appendChild(whatsapp);
       }
       [['Correo', page.email, page.email && `mailto:${page.email}`], ['Instagram', 'Instagram', page.instagram], ['TikTok', 'TikTok', page.tiktok], ['YouTube', 'YouTube', page.youtube], ['Facebook', 'Facebook', page.facebook]].forEach(([label, text, href]) => {
