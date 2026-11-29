@@ -236,10 +236,16 @@
       mail: '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
       youtube: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',
       facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
-      arrow: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'
+      arrow: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+      pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+      chevron: '<path d="m9 18 6-6-6-6"/>',
+      down: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+      play: '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>'
     };
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
     svg.setAttribute('fill', 'none');
     svg.setAttribute('stroke', 'currentColor');
     svg.setAttribute('stroke-width', '2');
@@ -372,6 +378,227 @@
     root.append(hero, team, panel);
   }
 
+  function renderContact(root, page, site, pages) {
+    document.title = 'Contacto — Total Media | Tu próximo proyecto';
+    const about = (pages || []).find((item) => item.slug === 'sobre-mi');
+    const photo = photosOf(page)[0] || (about && photosOf(about)[0]);
+    const wa = String((site && site.whatsapp) || page.phone || '').replace(/[^\d]/g, '');
+    const email = page.email || '';
+
+    const crumb = document.createElement('p');
+    crumb.className = 'contact-crumb';
+    const here = document.createElement('span');
+    here.textContent = 'Contacto';
+    crumb.append(document.createTextNode('Total Media'), icon('chevron'), here);
+
+    const grid = document.createElement('section');
+    grid.className = 'contact-grid';
+    grid.setAttribute('aria-labelledby', 'contact-title');
+
+    const copy = document.createElement('div');
+    const eyebrow = document.createElement('p');
+    eyebrow.className = 'mono-tag';
+    eyebrow.textContent = 'Hagamos algo memorable';
+    const title = document.createElement('h1');
+    title.id = 'contact-title';
+    title.append(document.createTextNode('Hablemos de tu'), document.createElement('br'), document.createTextNode('próximo '));
+    const gold = document.createElement('span');
+    gold.textContent = 'proyecto.';
+    title.appendChild(gold);
+    const lead = document.createElement('p');
+    lead.className = 'contact-lead';
+    lead.textContent = 'Una idea, una marca, una historia por contar. Démosle vida con video y fotografía.';
+    const place = document.createElement('p');
+    place.className = 'contact-place';
+    place.append(icon('pin'), document.createTextNode('San Pedro Sula, Honduras'));
+
+    const direct = document.createElement('div');
+    direct.className = 'contact-direct';
+    const directLabel = document.createElement('p');
+    directLabel.textContent = 'También podemos hablar directamente';
+    direct.appendChild(directLabel);
+    if (email) {
+      const mail = document.createElement('a');
+      mail.href = `mailto:${email}`;
+      const mailText = document.createElement('span');
+      mailText.append(icon('mail'), document.createTextNode(email));
+      mail.append(mailText, icon('arrow'));
+      direct.appendChild(mail);
+    }
+    if (wa) {
+      const chat = document.createElement('a');
+      chat.href = `https://wa.me/${wa}`;
+      chat.target = '_blank';
+      chat.rel = 'noopener noreferrer';
+      const chatText = document.createElement('span');
+      chatText.append(icon('message'), document.createTextNode('WhatsApp'));
+      chat.append(chatText, icon('arrow'));
+      direct.appendChild(chat);
+    }
+
+    const person = document.createElement('div');
+    person.className = 'contact-person';
+    if (photo) {
+      const image = document.createElement('img');
+      image.src = mediaSrc(photo);
+      image.alt = 'Enrique Turcios, fundador de Total Media';
+      person.appendChild(image);
+    }
+    const who = document.createElement('div');
+    const whoName = document.createElement('p');
+    whoName.textContent = 'Enrique Turcios';
+    const whoRole = document.createElement('p');
+    whoRole.textContent = 'La persona detrás de Total Media';
+    const whoLink = document.createElement('a');
+    whoLink.href = `${BASE}/sobre-mi`;
+    whoLink.append(document.createTextNode('Conóceme '), icon('arrow'));
+    who.append(whoName, whoRole, whoLink);
+    person.appendChild(who);
+    copy.append(eyebrow, title, lead, place, direct, person);
+
+    const panel = document.createElement('section');
+    panel.className = 'contact-panel';
+    panel.setAttribute('aria-labelledby', 'form-title');
+    const panelHead = document.createElement('div');
+    const formTitle = document.createElement('h2');
+    formTitle.id = 'form-title';
+    formTitle.textContent = 'Cuéntanos tu idea';
+    const formHint = document.createElement('p');
+    formHint.textContent = 'Los grandes proyectos empiezan con una conversación.';
+    panelHead.append(formTitle, formHint, icon('down'));
+
+    const form = document.createElement('form');
+    form.className = 'contact-sheet';
+    form.dataset.channel = 'whatsapp';
+    const fieldset = document.createElement('fieldset');
+    const legend = document.createElement('legend');
+    legend.textContent = '¿Por dónde prefieres enviarlo?';
+    const channels = document.createElement('div');
+    channels.className = 'contact-channels';
+    const mailButton = document.createElement('button');
+    mailButton.type = 'button';
+    mailButton.append(icon('mail'), document.createTextNode('Correo'));
+    const chatButton = document.createElement('button');
+    chatButton.type = 'button';
+    chatButton.className = 'is-active';
+    chatButton.setAttribute('aria-pressed', 'true');
+    mailButton.setAttribute('aria-pressed', 'false');
+    chatButton.append(icon('message'), document.createTextNode('WhatsApp'));
+    channels.append(mailButton, chatButton);
+    fieldset.append(legend, channels);
+
+    const field = (id, label, control, required) => {
+      const wrap = document.createElement('div');
+      const name = document.createElement('label');
+      name.htmlFor = id;
+      name.append(document.createTextNode(label));
+      if (required === true) {
+        const mark = document.createElement('span');
+        mark.textContent = ' *';
+        name.appendChild(mark);
+      } else if (required === false) {
+        const mark = document.createElement('span');
+        mark.className = 'is-optional';
+        mark.textContent = ' (opcional)';
+        name.appendChild(mark);
+      }
+      wrap.append(name, control);
+      return wrap;
+    };
+    const input = (id, name, type, placeholder, required) => {
+      const control = document.createElement('input');
+      control.id = id;
+      control.name = name;
+      control.type = type;
+      control.placeholder = placeholder || '';
+      if (required) control.required = true;
+      return control;
+    };
+    const nameRow = document.createElement('div');
+    nameRow.className = 'contact-row';
+    nameRow.append(
+      field('name', 'Tu nombre', input('name', 'nombre', 'text', 'Nombre y apellido', true), true),
+      field('phone', 'Teléfono', input('phone', 'telefono', 'tel', '+504', false), false)
+    );
+    const emailInput = input('email', 'correo', 'email', 'tu@correo.com', true);
+    emailInput.autocomplete = 'email';
+    const service = document.createElement('select');
+    service.id = 'service';
+    service.name = 'servicio';
+    ['Corporativo', 'Sociales', 'Fotografía', 'Otro'].forEach((option) => {
+      const item = document.createElement('option');
+      item.textContent = option;
+      service.appendChild(item);
+    });
+    const date = input('date', 'fecha', 'date', '', false);
+    const detailRow = document.createElement('div');
+    detailRow.className = 'contact-row';
+    detailRow.append(
+      field('service', 'Tipo de proyecto', service),
+      field('date', 'Fecha estimada', date, false)
+    );
+    const message = document.createElement('textarea');
+    message.id = 'message';
+    message.name = 'mensaje';
+    message.required = true;
+    message.placeholder = 'Cuéntanos sobre tu proyecto, lo que necesitas y lo que te gustaría lograr…';
+    const submit = document.createElement('button');
+    submit.className = 'btn btn-primary';
+    submit.type = 'submit';
+    const submitLabel = document.createElement('span');
+    submitLabel.textContent = 'Enviar por WhatsApp';
+    submit.append(icon('message'), submitLabel, icon('arrow'));
+    const privacy = document.createElement('p');
+    privacy.className = 'contact-privacy';
+    privacy.textContent = 'Tu información se usará únicamente para conversar sobre tu proyecto.';
+    form.append(fieldset, nameRow, field('email', 'Correo electrónico', emailInput, true), detailRow, field('message', '¿Qué tienes en mente?', message, true), submit, privacy);
+
+    const setChannel = (channel) => {
+      form.dataset.channel = channel;
+      const whatsapp = channel === 'whatsapp';
+      chatButton.classList.toggle('is-active', whatsapp);
+      mailButton.classList.toggle('is-active', !whatsapp);
+      chatButton.setAttribute('aria-pressed', whatsapp ? 'true' : 'false');
+      mailButton.setAttribute('aria-pressed', whatsapp ? 'false' : 'true');
+      submitLabel.textContent = whatsapp ? 'Enviar por WhatsApp' : 'Enviar por correo';
+    };
+    mailButton.addEventListener('click', () => setChannel('correo'));
+    chatButton.addEventListener('click', () => setChannel('whatsapp'));
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const text = [
+        `Nombre: ${data.get('nombre')}`,
+        data.get('telefono') ? `Teléfono: ${data.get('telefono')}` : '',
+        `Correo: ${data.get('correo')}`,
+        `Proyecto: ${data.get('servicio')}`,
+        data.get('fecha') ? `Fecha: ${data.get('fecha')}` : '',
+        `Mensaje: ${data.get('mensaje')}`
+      ].filter(Boolean).join('\n');
+      if (form.dataset.channel === 'correo' && email) {
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent('Proyecto Total Media')}&body=${encodeURIComponent(text)}`;
+        return;
+      }
+      if (wa) window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+    panel.append(panelHead, form);
+    grid.append(copy, panel);
+
+    const strip = document.createElement('section');
+    strip.className = 'contact-strip';
+    strip.setAttribute('aria-label', 'Servicios');
+    const stripTitle = document.createElement('p');
+    stripTitle.textContent = 'Tu historia. Nuestra mirada.';
+    const services = document.createElement('div');
+    [['clapper', 'Video corporativo'], ['camera', 'Fotografía'], ['play', 'Eventos sociales']].forEach(([mark, label]) => {
+      const item = document.createElement('span');
+      item.append(icon(mark), document.createTextNode(label));
+      services.appendChild(item);
+    });
+    strip.append(stripTitle, services);
+    root.append(crumb, grid, strip);
+  }
+
   function render(page, pages, site, pieces, content) {
     const root = document.getElementById('pageRoot');
     if (!root || !page) return;
@@ -389,6 +616,10 @@
     root.replaceChildren();
     if (page.layout === 'about') {
       renderAbout(root, page, site);
+      return;
+    }
+    if (page.layout === 'contact') {
+      renderContact(root, page, site, pages);
       return;
     }
 
